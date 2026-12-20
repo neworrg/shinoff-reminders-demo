@@ -58,6 +58,10 @@ h1{font:700 24px/1.2 Inter;margin:0 0 4px;letter-spacing:-.01em}
 .abtn.msg{background:var(--accent);border-color:var(--accent);color:#fff}
 .abtn.msg:hover{color:#fff;filter:brightness(.95)}
 .empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.howto{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.howto b{font:600 13.5px Inter}
+.howto p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.howto p b{font-weight:600;color:var(--ink)}
 .auto{background:#1E2028;color:#E8EBF0;border-radius:14px;padding:16px;margin-top:18px}
 .auto b{font:600 14px Inter;color:#D7E021}
 .auto p{margin:6px 0 0;font-size:13px;color:#B9C2CE;line-height:1.45}
@@ -93,7 +97,7 @@ textarea:focus{outline:none;border-color:var(--accent)}
 </style>
 </head>
 <body>
-<div class="demo"><b>ДЕМО</b> · дані вигадані · так виглядатиме розділ «Нагадування» у касі</div>
+<div class="demo"><b>ДЕМО</b> · сторінка не підключена до каси · дані вигадані</div>
 
 <header class="hdr">
   <div class="top">
@@ -111,6 +115,11 @@ textarea:focus{outline:none;border-color:var(--accent)}
   <h1>Нагадування клієнтам</h1>
   <p class="sub">Каса сама підказує, кому час зателефонувати — на основі історії візитів і бази клієнтів</p>
 
+  <div class="howto">
+    <b>Як це працює</b>
+    <p id="howText"></p>
+  </div>
+
   <div class="stats">
     <div class="stat"><b>248</b><span>клієнтів у базі</span></div>
     <div class="stat todo"><b id="stTodo">0</b><span>пора нагадати</span></div>
@@ -118,17 +127,13 @@ textarea:focus{outline:none;border-color:var(--accent)}
   </div>
 
   <div class="tabs" id="tabs">
-    <button data-t="season" class="on">Час на сезон <em id="c-season">0</em></button>
+    <button data-t="season" class="on">Пора на перевзування <em id="c-season">0</em></button>
     <button data-t="old">Давно не були <em id="c-old">0</em></button>
     <button data-t="storage">Шини на зберіганні <em id="c-storage">0</em></button>
   </div>
 
   <div class="list" id="list"></div>
 
-  <div class="auto">
-    <b>Далі — автоматичні касания</b>
-    <p>Каса сама надсилатиме нагадування клієнтам (Viber / SMS) перед сезоном, вітатиме з днем народження та запрошуватиме на повторний візит — без ручної роботи працівників.</p>
-  </div>
 
   <div class="foot">
     <span>Демо: дані вигадані. У бойовій касі список формується з історії чеків і бази клієнтів.</span>
@@ -174,11 +179,23 @@ textarea:focus{outline:none;border-color:var(--accent)}
   const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
   function activeList(B) { return (B[tab] || []).filter((c) => !done[c.id]); }
+  function plural(n, one, few, many) {
+    n = Math.abs(Number(n) || 0);
+    if (n % 10 === 1 && n % 100 !== 11) return one;
+    if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return few;
+    return many;
+  }
+  const agoText = (m) => m + ' ' + plural(m, 'місяць', 'місяці', 'місяців') + ' тому';
+  const daysText = (d) => 'через ' + d + ' ' + plural(d, 'день', 'дні', 'днів');
   function badge(c, kind) {
-    if (kind === 'season') return 'Пора на перевзування · ' + c.months + ' міс.';
-    if (kind === 'old') return c.months + ' міс. без візиту';
-    if (kind === 'storage') return 'Забрати до ' + c.storageUntil + ' · ' + c.storageDays + ' дн.';
+    if (kind === 'season') return 'Пора на перевзування';
+    if (kind === 'old') return 'Давно не були';
+    if (kind === 'storage') return 'Шини на зберіганні';
     return '';
+  }
+  function metaHtml(c, kind) {
+    if (kind === 'storage') return `${esc(c.service)} · забрати до ${esc(c.storageUntil)} (${daysText(c.storageDays)})`;
+    return `Останній візит: ${esc(c.last)} (${agoText(c.months)}) · ${esc(c.service)}`;
   }
 
   function draw() {
@@ -190,13 +207,15 @@ textarea:focus{outline:none;border-color:var(--accent)}
     $('#stDone').textContent = Object.keys(done).length;
     ['season', 'old', 'storage'].forEach((r) => { $('#c-' + r).textContent = (B[r] || []).filter((c) => !done[c.id]).length; });
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
+    const hw = $('#howText');
+    if (hw) hw.innerHTML = `Каса дивиться останній візит клієнта з історії чеків. Якщо з того часу минуло більше ніж <b>${S.seasonMonths} міс.</b> — клієнт потрапляє в «Пора на перевзування»; понад <b>${S.oldMonths} міс.</b> — у «Давно не були»; шини на зберіганні — за <b>${S.storageDays} дн.</b> до дати, коли їх час забирати.`;
     $('#list').innerHTML = items.length ? items.map((c) => `
       <div class="row" data-id="${c.id}">
         <div class="ava">${esc(initials(c.name))}</div>
         <div class="info">
           <b>${esc(c.name)}</b>
           <span class="car">${esc(c.car)} · ${esc(c.plate)}</span>
-          <span class="meta">Був ${esc(c.last)} · ${esc(c.service)}</span>
+          <span class="meta">${metaHtml(c, tab)}</span>
           <span class="meta ph">${esc(c.phone)}</span>
           <span class="badge ${tab}">${esc(badge(c, tab))}</span>
         </div>

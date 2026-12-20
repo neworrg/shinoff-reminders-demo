@@ -165,7 +165,7 @@ h1{font:700 24px/1.2 Inter;margin:0 0 4px;letter-spacing:-.01em}
 
   function hints() {
     const s = D.getSettings();
-    $('#hints').textContent = `Пороги з налаштувань: сезон ≥ ${s.seasonMonths} міс · давно не були ≥ ${s.oldMonths} міс · зберігання ≤ ${s.storageDays} дн · час ${s.dailyTime}` + (s.enabled ? '' : ' · НАГАДУВАННЯ ВИМКНЕНІ');
+    $('#hints').textContent = `Пороги з налаштувань: перевзування ≥ ${s.seasonMonths} міс · давно не були ≥ ${s.oldMonths} міс · зберігання ≤ ${s.storageDays} дн · час ${s.dailyTime}` + (s.enabled ? '' : ' · НАГАДУВАННЯ ВИМКНЕНІ');
     $('#howTime').textContent = s.dailyTime;
   }
 
