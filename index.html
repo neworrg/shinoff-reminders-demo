@@ -23,8 +23,8 @@ a{color:inherit;text-decoration:none}
 .logo i{font-style:normal;color:#D7E021}
 .spacer{flex:1}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav span{border:1px solid #3A3F4C;border-radius:9px;padding:7px 10px;font-size:12px;color:#C9D1DC;white-space:nowrap}
-.nav span.on{border-color:#D7E021;color:#D7E021;font-weight:600}
+.nav a{border:1px solid #3A3F4C;border-radius:9px;padding:7px 10px;font-size:12px;color:#C9D1DC;white-space:nowrap}
+.nav a.on{border-color:#D7E021;color:#D7E021;font-weight:600}
 .wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 h1{font:700 24px/1.2 Inter;margin:0 0 4px;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
@@ -63,7 +63,6 @@ h1{font:700 24px/1.2 Inter;margin:0 0 4px;letter-spacing:-.01em}
 .auto p{margin:6px 0 0;font-size:13px;color:#B9C2CE;line-height:1.45}
 .foot{font-size:12px;color:var(--muted);margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .linkbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11.5px;color:var(--muted)}
-/* модалка */
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
 .modal .bd{position:absolute;inset:0;background:rgba(18,28,42,.55)}
@@ -87,7 +86,9 @@ textarea:focus{outline:none;border-color:var(--accent)}
   .row{grid-template-columns:40px 1fr;gap:10px}
   .acts{grid-column:1 / -1;justify-content:stretch}
   .acts .abtn{flex:1;justify-content:center}
-  .nav span:nth-child(1),.nav span:nth-child(2){display:none}
+  .top{padding:8px 10px;gap:6px}
+  .logo{font-size:15px}
+  .nav a{padding:6px 8px;font-size:11px}
 }
 </style>
 </head>
@@ -98,9 +99,11 @@ textarea:focus{outline:none;border-color:var(--accent)}
   <div class="top">
     <div class="logo">КАСА <i>·</i> ШинOFF</div>
     <div class="spacer"></div>
-    <div class="nav">
-      <span>Каса</span><span>Звіт</span><span class="on">Нагадування</span>
-    </div>
+    <nav class="nav">
+      <a href="index.html" class="on">Нагадування</a>
+      <a href="settings.html">Налаштування</a>
+      <a href="stand.html">Тестовий стенд</a>
+    </nav>
   </div>
 </header>
 
@@ -154,56 +157,38 @@ textarea:focus{outline:none;border-color:var(--accent)}
 
 <div class="toast" id="toast"></div>
 
+<script src="data.js"></script>
 <script>
 (() => {
-  const PHONE_SITE = '+380 68 000 00 00'; // демо — у бойовій касі з контактів
-  const DATA = [
-    // ── час на сезон (останній візит ~6 міс тому, на літніх шинах)
-    { id: 1, name: 'Коваленко Олександр', car: 'Volkswagen Passat B8', plate: 'AB 1234 CD', phone: '+380 67 111 22 33', last: '12.04.2026', service: 'Комплекс R17', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
-    { id: 2, name: 'Мельник Ірина', car: 'Toyota Corolla', plate: 'ВІ 5678 ОР', phone: '+380 50 222 33 44', last: '05.04.2026', service: 'Комплекс R16', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
-    { id: 3, name: 'Бондар Сергій', car: 'Renault Duster', plate: 'АВ 9802 СК', phone: '+380 67 333 44 55', last: '20.04.2026', service: 'Комплекс R16', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
-    { id: 4, name: 'Савчук Андрій', car: 'Skoda Octavia', plate: 'ВС 4410 НМ', phone: '+380 63 444 55 66', last: '02.05.2026', service: 'Комплекс R16 + балансування', res: 'season', badge: 'Пора на перевзування · 7 міс.' },
-    { id: 5, name: 'Гриценко Наталія', car: 'Hyundai Tucson', plate: 'АВ 3271 ІТ', phone: '+380 50 555 66 77', last: '18.04.2026', service: 'Комплекс R17', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
-    { id: 6, name: 'Захарченко Дмитро', car: 'BMW 3 Series', plate: 'АВ 1102 ВР', phone: '+380 67 666 77 88', last: '09.04.2026', service: 'Комплекс R17', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
-
-    // ── давно не були
-    { id: 7, name: 'Ткачук Володимир', car: 'Ford Focus', plate: 'ВІ 6631 АР', phone: '+380 67 777 88 99', last: '14.11.2024', service: 'Ремонт проколу', res: 'old', badge: '25 міс. без візиту' },
-    { id: 8, name: 'Лисенко Оксана', car: 'Kia Sportage', plate: 'АВ 7745 ТС', phone: '+380 50 888 99 00', last: '03.09.2025', service: 'Комплекс R17', res: 'old', badge: '15 міс. без візиту' },
-    { id: 9, name: 'Шевченко Петро', car: 'Nissan Qashqai', plate: 'ВС 2019 ОК', phone: '+380 63 999 00 11', last: '22.06.2025', service: 'Балансування 4 колеса', res: 'old', badge: '18 міс. без візиту' },
-    { id: 10, name: 'Романюк Максим', car: 'Mazda 6', plate: 'АВ 5590 КР', phone: '+380 67 101 20 30', last: '11.01.2025', service: 'Комплекс R17', res: 'old', badge: '23 міс. без візиту' },
-
-    // ── шини на зберіганні
-    { id: 11, name: 'Савченко Олег', car: 'Audi A4', plate: 'ВІ 8302 ДМ', phone: '+380 67 202 30 40', last: '14.11.2025', service: 'Комплект R17 · стелаж Б-3 · зберігання до 20.04.2026', res: 'storage', badge: 'Забрати до 20.04.2026' },
-    { id: 12, name: 'Петренко Тетяна', car: 'VW Tiguan', plate: 'АВ 1195 ЕВ', phone: '+380 50 303 40 50', last: '02.11.2025', service: 'Комплект R17 · стелаж В-1 · зберігання до 28.04.2026', res: 'storage', badge: 'Забрати до 28.04.2026' },
-    { id: 13, name: 'Мазур Юрій', car: 'Volvo XC60', plate: 'ВС 6604 ЛВ', phone: '+380 63 404 50 60', last: '20.11.2025', service: 'Комплект R18 · стелаж Б-7 · зберігання до 05.05.2026', res: 'storage', badge: 'Забрати до 05.05.2026' }
-  ];
-
-  const TPL = {
-    season: (c) => `Доброго дня, ${c.name}! Це шиномонтаж ШинOFF. Наближається сезон — час перевзути ${c.car} (${c.plate}) на зимові шини. Оберіть зручний час для запису — зателефонуйте або відповідайте на повідомлення. ${PHONE_SITE}`,
-    old: (c) => `Доброго дня, ${c.name}! Давно вас не бачили у шиномонтажі ШинOFF (останній візит — ${c.last}). Якщо потрібно перевірити колеса, зробити балансування чи перевзути авто — будемо раді допомогти. ${PHONE_SITE}`,
-    storage: (c) => `Доброго дня, ${c.name}! Ваші шини зберігаються у нас: ${c.service}. Час забрати комплект або одразу перевзути ${c.car}. Скажіть, коли вам зручно. ${PHONE_SITE}`
-  };
-
+  const D = window.SHINOFF_DEMO;
   const LS = 'shinoff_reminders_demo_done';
   let done = {};
   try { done = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch { done = {}; }
   let tab = 'season';
   let cur = null;
+  let S = D.getSettings();
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1800); };
   const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
-  function active() { return DATA.filter((c) => c.res === tab && !done[c.id]); }
+  function activeList(B) { return (B[tab] || []).filter((c) => !done[c.id]); }
+  function badge(c, kind) {
+    if (kind === 'season') return 'Пора на перевзування · ' + c.months + ' міс.';
+    if (kind === 'old') return c.months + ' міс. без візиту';
+    if (kind === 'storage') return 'Забрати до ' + c.storageUntil + ' · ' + c.storageDays + ' дн.';
+    return '';
+  }
 
   function draw() {
-    const items = active();
-    $('#stTodo').textContent = DATA.filter((c) => !done[c.id]).length;
+    S = D.getSettings();
+    const B = D.buckets(S);
+    const items = activeList(B);
+    const allTodo = Object.values(B).flat().filter((c) => !done[c.id]).length;
+    $('#stTodo').textContent = allTodo;
     $('#stDone').textContent = Object.keys(done).length;
-    ['season', 'old', 'storage'].forEach((r) => {
-      $('#c-' + r).textContent = DATA.filter((c) => c.res === r && !done[c.id]).length;
-    });
+    ['season', 'old', 'storage'].forEach((r) => { $('#c-' + r).textContent = (B[r] || []).filter((c) => !done[c.id]).length; });
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
     $('#list').innerHTML = items.length ? items.map((c) => `
       <div class="row" data-id="${c.id}">
@@ -213,14 +198,14 @@ textarea:focus{outline:none;border-color:var(--accent)}
           <span class="car">${esc(c.car)} · ${esc(c.plate)}</span>
           <span class="meta">Був ${esc(c.last)} · ${esc(c.service)}</span>
           <span class="meta ph">${esc(c.phone)}</span>
-          <span class="badge ${c.res}">${esc(c.badge)}</span>
+          <span class="badge ${tab}">${esc(badge(c, tab))}</span>
         </div>
         <div class="acts">
           <a class="abtn call" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">Подзвонити</a>
           <button class="abtn msg" data-msg="${c.id}">Повідомлення</button>
         </div>
       </div>`).join('')
-      : '<div class="empty">Тут порожньо — усі нагадування за цим розділом зроблено 🎉</div>';
+      : '<div class="empty">Тут порожньо — усі нагадування за цим розділом зроблено</div>';
   }
 
   document.addEventListener('click', (e) => {
@@ -229,15 +214,16 @@ textarea:focus{outline:none;border-color:var(--accent)}
     if (tb) { tab = tb.dataset.t; draw(); return; }
     const mb = t.closest('[data-msg]');
     if (mb) {
-      cur = DATA.find((c) => c.id === Number(mb.dataset.msg));
+      const B = D.buckets(S);
+      cur = [...B.season, ...B.old, ...B.storage].find((c) => c.id === Number(mb.dataset.msg));
       if (!cur) return;
       $('#mTo').innerHTML = `<b>${esc(cur.name)}</b> · ${esc(cur.car)} · ${esc(cur.phone)}`;
-      $('#mText').value = TPL[cur.res](cur);
+      $('#mText').value = D.messageFor(cur, tab, S);
       $('#msgModal').classList.add('on');
       return;
     }
     const chip = t.closest('.chips button');
-    if (chip) { $('#mText').value = TPL[chip.dataset.tpl](cur); return; }
+    if (chip) { $('#mText').value = D.messageFor(cur, chip.dataset.tpl, S); return; }
     if (t.closest('#mCopy')) {
       const ta = $('#mText'); ta.select(); ta.setSelectionRange(0, 99999);
       navigator.clipboard?.writeText(ta.value).then(() => toast('Текст скопійовано')).catch(() => { try { document.execCommand('copy'); toast('Текст скопійовано'); } catch { toast('Скопіюйте текст вручну'); } });
