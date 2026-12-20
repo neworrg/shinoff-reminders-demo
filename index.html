@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Нагадування клієнтам · каса ШинOFF (демо)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E2028">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#1B2430;--muted:#6C7785;--line:#E1E7EE;--accent:#7B1F7B;--ok:#1D9A57;--soft:#F4E9F4;--danger:#C93A2B;--amber:#B4690E;--amberbg:#FBF1E0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08)}
+a{color:inherit;text-decoration:none}
+.demo{background:#1E2028;color:#E8EDF4;font-size:11.5px;letter-spacing:.04em;text-align:center;padding:5px 10px}
+.demo b{color:#D7E021;font-weight:600}
+.hdr{background:#1E2028;color:#E8EBF0;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:900px;margin:0 auto}
+.logo{font:700 17px Inter;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.logo i{font-style:normal;color:#D7E021}
+.spacer{flex:1}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav span{border:1px solid #3A3F4C;border-radius:9px;padding:7px 10px;font-size:12px;color:#C9D1DC;white-space:nowrap}
+.nav span.on{border-color:#D7E021;color:#D7E021;font-weight:600}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+h1{font:700 24px/1.2 Inter;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:700 24px Inter;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat.todo b{color:var(--accent)}
+.stat.ok b{color:var(--ok)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:600 13px Inter;color:var(--ink);display:flex;align-items:center;gap:6px}
+.tabs button em{font-style:normal;font-weight:600;font-size:11.5px;background:#EEF1F5;border-radius:999px;padding:1px 7px;color:var(--muted)}
+.tabs button.on{background:#1E2028;border-color:#1E2028;color:#fff}
+.tabs button.on em{background:#3A3F4C;color:#E8EBF0}
+.list{display:grid;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font:600 14px Inter}
+.info{min-width:0}
+.info b{display:block;font:600 15px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .car{display:block;font-size:13px;color:var(--ink);margin-top:1px}
+.info .meta{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.info .meta.ph{white-space:nowrap;margin-top:1px}
+.badge{display:inline-block;font:600 11.5px Inter;border-radius:7px;padding:2px 7px;margin-top:5px}
+.badge.season{background:var(--soft);color:var(--accent)}
+.badge.old{background:var(--amberbg);color:var(--amber)}
+.badge.storage{background:#E8F3EC;color:var(--ok)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.abtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:600 12.5px Inter;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center}
+.abtn:hover{border-color:var(--accent);color:var(--accent)}
+.abtn.call{border-color:var(--accent);color:var(--accent)}
+.abtn.msg{background:var(--accent);border-color:var(--accent);color:#fff}
+.abtn.msg:hover{color:#fff;filter:brightness(.95)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.auto{background:#1E2028;color:#E8EBF0;border-radius:14px;padding:16px;margin-top:18px}
+.auto b{font:600 14px Inter;color:#D7E021}
+.auto p{margin:6px 0 0;font-size:13px;color:#B9C2CE;line-height:1.45}
+.foot{font-size:12px;color:var(--muted);margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11.5px;color:var(--muted)}
+/* модалка */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .bd{position:absolute;inset:0;background:rgba(18,28,42,.55)}
+.modal .pn{position:relative;background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 8px;font:700 18px Inter}
+.mto{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.mto b{color:var(--ink)}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:14px/1.45 Inter;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11.5px;color:var(--muted)}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.act{display:grid;gap:8px;margin-top:12px}
+.act button{border:1px solid var(--line);border-radius:10px;padding:12px;font:600 14px Inter;background:#fff}
+.act button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:#1B2430;color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.18s;z-index:80}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:620px){
+  .wrap{padding:14px 12px 50px}
+  h1{font-size:20px}
+  .row{grid-template-columns:40px 1fr;gap:10px}
+  .acts{grid-column:1 / -1;justify-content:stretch}
+  .acts .abtn{flex:1;justify-content:center}
+  .nav span:nth-child(1),.nav span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo"><b>ДЕМО</b> · дані вигадані · так виглядатиме розділ «Нагадування» у касі</div>
+
+<header class="hdr">
+  <div class="top">
+    <div class="logo">КАСА <i>·</i> ШинOFF</div>
+    <div class="spacer"></div>
+    <div class="nav">
+      <span>Каса</span><span>Звіт</span><span class="on">Нагадування</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Нагадування клієнтам</h1>
+  <p class="sub">Каса сама підказує, кому час зателефонувати — на основі історії візитів і бази клієнтів</p>
+
+  <div class="stats">
+    <div class="stat"><b>248</b><span>клієнтів у базі</span></div>
+    <div class="stat todo"><b id="stTodo">0</b><span>пора нагадати</span></div>
+    <div class="stat ok"><b id="stDone">0</b><span>зв'язалися сьогодні</span></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-t="season" class="on">Час на сезон <em id="c-season">0</em></button>
+    <button data-t="old">Давно не були <em id="c-old">0</em></button>
+    <button data-t="storage">Шини на зберіганні <em id="c-storage">0</em></button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="auto">
+    <b>Далі — автоматичні касания</b>
+    <p>Каса сама надсилатиме нагадування клієнтам (Viber / SMS) перед сезоном, вітатиме з днем народження та запрошуватиме на повторний візит — без ручної роботи працівників.</p>
+  </div>
+
+  <div class="foot">
+    <span>Демо: дані вигадані. У бойовій касі список формується з історії чеків і бази клієнтів.</span>
+    <button class="linkbtn" id="resetBtn">Скинути демо</button>
+  </div>
+</main>
+
+<div class="modal" id="msgModal">
+  <div class="bd" data-close></div>
+  <div class="pn">
+    <h3>Повідомлення клієнту</h3>
+    <div class="mto" id="mTo"></div>
+    <textarea id="mText" rows="5"></textarea>
+    <div class="chips">
+      <button data-tpl="season">Пора на перевзування</button>
+      <button data-tpl="old">Давно не були</button>
+      <button data-tpl="storage">Шини на зберіганні</button>
+    </div>
+    <div class="act">
+      <button class="main" id="mCopy">Скопіювати текст</button>
+      <button id="mDone">Позначити: зв'язалися</button>
+      <button data-close>Скасувати</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const PHONE_SITE = '+380 68 000 00 00'; // демо — у бойовій касі з контактів
+  const DATA = [
+    // ── час на сезон (останній візит ~6 міс тому, на літніх шинах)
+    { id: 1, name: 'Коваленко Олександр', car: 'Volkswagen Passat B8', plate: 'AB 1234 CD', phone: '+380 67 111 22 33', last: '12.04.2026', service: 'Комплекс R17', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
+    { id: 2, name: 'Мельник Ірина', car: 'Toyota Corolla', plate: 'ВІ 5678 ОР', phone: '+380 50 222 33 44', last: '05.04.2026', service: 'Комплекс R16', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
+    { id: 3, name: 'Бондар Сергій', car: 'Renault Duster', plate: 'АВ 9802 СК', phone: '+380 67 333 44 55', last: '20.04.2026', service: 'Комплекс R16', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
+    { id: 4, name: 'Савчук Андрій', car: 'Skoda Octavia', plate: 'ВС 4410 НМ', phone: '+380 63 444 55 66', last: '02.05.2026', service: 'Комплекс R16 + балансування', res: 'season', badge: 'Пора на перевзування · 7 міс.' },
+    { id: 5, name: 'Гриценко Наталія', car: 'Hyundai Tucson', plate: 'АВ 3271 ІТ', phone: '+380 50 555 66 77', last: '18.04.2026', service: 'Комплекс R17', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
+    { id: 6, name: 'Захарченко Дмитро', car: 'BMW 3 Series', plate: 'АВ 1102 ВР', phone: '+380 67 666 77 88', last: '09.04.2026', service: 'Комплекс R17', res: 'season', badge: 'Пора на перевзування · 8 міс.' },
+
+    // ── давно не були
+    { id: 7, name: 'Ткачук Володимир', car: 'Ford Focus', plate: 'ВІ 6631 АР', phone: '+380 67 777 88 99', last: '14.11.2024', service: 'Ремонт проколу', res: 'old', badge: '25 міс. без візиту' },
+    { id: 8, name: 'Лисенко Оксана', car: 'Kia Sportage', plate: 'АВ 7745 ТС', phone: '+380 50 888 99 00', last: '03.09.2025', service: 'Комплекс R17', res: 'old', badge: '15 міс. без візиту' },
+    { id: 9, name: 'Шевченко Петро', car: 'Nissan Qashqai', plate: 'ВС 2019 ОК', phone: '+380 63 999 00 11', last: '22.06.2025', service: 'Балансування 4 колеса', res: 'old', badge: '18 міс. без візиту' },
+    { id: 10, name: 'Романюк Максим', car: 'Mazda 6', plate: 'АВ 5590 КР', phone: '+380 67 101 20 30', last: '11.01.2025', service: 'Комплекс R17', res: 'old', badge: '23 міс. без візиту' },
+
+    // ── шини на зберіганні
+    { id: 11, name: 'Савченко Олег', car: 'Audi A4', plate: 'ВІ 8302 ДМ', phone: '+380 67 202 30 40', last: '14.11.2025', service: 'Комплект R17 · стелаж Б-3 · зберігання до 20.04.2026', res: 'storage', badge: 'Забрати до 20.04.2026' },
+    { id: 12, name: 'Петренко Тетяна', car: 'VW Tiguan', plate: 'АВ 1195 ЕВ', phone: '+380 50 303 40 50', last: '02.11.2025', service: 'Комплект R17 · стелаж В-1 · зберігання до 28.04.2026', res: 'storage', badge: 'Забрати до 28.04.2026' },
+    { id: 13, name: 'Мазур Юрій', car: 'Volvo XC60', plate: 'ВС 6604 ЛВ', phone: '+380 63 404 50 60', last: '20.11.2025', service: 'Комплект R18 · стелаж Б-7 · зберігання до 05.05.2026', res: 'storage', badge: 'Забрати до 05.05.2026' }
+  ];
+
+  const TPL = {
+    season: (c) => `Доброго дня, ${c.name}! Це шиномонтаж ШинOFF. Наближається сезон — час перевзути ${c.car} (${c.plate}) на зимові шини. Оберіть зручний час для запису — зателефонуйте або відповідайте на повідомлення. ${PHONE_SITE}`,
+    old: (c) => `Доброго дня, ${c.name}! Давно вас не бачили у шиномонтажі ШинOFF (останній візит — ${c.last}). Якщо потрібно перевірити колеса, зробити балансування чи перевзути авто — будемо раді допомогти. ${PHONE_SITE}`,
+    storage: (c) => `Доброго дня, ${c.name}! Ваші шини зберігаються у нас: ${c.service}. Час забрати комплект або одразу перевзути ${c.car}. Скажіть, коли вам зручно. ${PHONE_SITE}`
+  };
+
+  const LS = 'shinoff_reminders_demo_done';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch { done = {}; }
+  let tab = 'season';
+  let cur = null;
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1800); };
+  const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+  function active() { return DATA.filter((c) => c.res === tab && !done[c.id]); }
+
+  function draw() {
+    const items = active();
+    $('#stTodo').textContent = DATA.filter((c) => !done[c.id]).length;
+    $('#stDone').textContent = Object.keys(done).length;
+    ['season', 'old', 'storage'].forEach((r) => {
+      $('#c-' + r).textContent = DATA.filter((c) => c.res === r && !done[c.id]).length;
+    });
+    document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
+    $('#list').innerHTML = items.length ? items.map((c) => `
+      <div class="row" data-id="${c.id}">
+        <div class="ava">${esc(initials(c.name))}</div>
+        <div class="info">
+          <b>${esc(c.name)}</b>
+          <span class="car">${esc(c.car)} · ${esc(c.plate)}</span>
+          <span class="meta">Був ${esc(c.last)} · ${esc(c.service)}</span>
+          <span class="meta ph">${esc(c.phone)}</span>
+          <span class="badge ${c.res}">${esc(c.badge)}</span>
+        </div>
+        <div class="acts">
+          <a class="abtn call" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">Подзвонити</a>
+          <button class="abtn msg" data-msg="${c.id}">Повідомлення</button>
+        </div>
+      </div>`).join('')
+      : '<div class="empty">Тут порожньо — усі нагадування за цим розділом зроблено 🎉</div>';
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const tb = t.closest('#tabs button');
+    if (tb) { tab = tb.dataset.t; draw(); return; }
+    const mb = t.closest('[data-msg]');
+    if (mb) {
+      cur = DATA.find((c) => c.id === Number(mb.dataset.msg));
+      if (!cur) return;
+      $('#mTo').innerHTML = `<b>${esc(cur.name)}</b> · ${esc(cur.car)} · ${esc(cur.phone)}`;
+      $('#mText').value = TPL[cur.res](cur);
+      $('#msgModal').classList.add('on');
+      return;
+    }
+    const chip = t.closest('.chips button');
+    if (chip) { $('#mText').value = TPL[chip.dataset.tpl](cur); return; }
+    if (t.closest('#mCopy')) {
+      const ta = $('#mText'); ta.select(); ta.setSelectionRange(0, 99999);
+      navigator.clipboard?.writeText(ta.value).then(() => toast('Текст скопійовано')).catch(() => { try { document.execCommand('copy'); toast('Текст скопійовано'); } catch { toast('Скопіюйте текст вручну'); } });
+      return;
+    }
+    if (t.closest('#mDone')) {
+      if (!cur) return;
+      done[cur.id] = Date.now();
+      localStorage.setItem(LS, JSON.stringify(done));
+      $('#msgModal').classList.remove('on');
+      draw();
+      toast('Позначено: зв\'язалися з ' + cur.name.split(' ')[0]);
+      return;
+    }
+    if (t.closest('[data-close]')) { $('#msgModal').classList.remove('on'); return; }
+    if (t.closest('#resetBtn')) {
+      done = {}; localStorage.removeItem(LS); draw(); toast('Демо скинуто');
+    }
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
